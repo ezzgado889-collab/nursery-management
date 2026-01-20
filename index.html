@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Nursery Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- تسجيل الدخول -->
+<section id="login" class="active">
+<div class="card center">
+<h3>تسجيل الدخول</h3>
+<input id="email" required placeholder="الإيميل">
+<input id="password" type="password" required placeholder="كلمة المرور">
+<button onclick="login()">دخول</button>
+<p onclick="showSection('register')">إنشاء حساب جديد</p>
+</div>
+</section>
+
+<!-- تسجيل حساب جديد -->
+<section id="register">
+<div class="card center">
+<h3>حساب جديد</h3>
+<input id="regEmail" required placeholder="الإيميل">
+<input id="regPassword" type="password" required placeholder="كلمة المرور">
+<button onclick="register()">إنشاء</button>
+<p onclick="showSection('login')">رجوع</p>
+</div>
+</section>
+
+<!-- الصفحة الرئيسية -->
+<section id="home">
+<div class="card center">
+<button onclick="showSection('addChild')">➕ إضافة طفل</button>
+<button onclick="showSection('children')">👶 بيانات الأطفال</button>
+<button onclick="showSection('archive')">📦 الأرشيف</button>
+<button onclick="showSection('expenses')">💸 المصروفات</button>
+<button onclick="showSection('notifications')">🔔 الإشعارات</button>
+<button onclick="showSection('report')">📊 التقرير</button>
+<button onclick="logout()">🚪 تسجيل خروج</button>
+</div>
+</section>
+
+<!-- إضافة الطفل -->
+<section id="addChild">
+<div class="card">
+<h3>بيانات الطفل</h3>
+
+<input id="childName" required placeholder="اسم الطفل">
+<input id="parentName" required placeholder="اسم ولي الأمر">
+<input id="age" type="number" required placeholder="السن" pattern="[0-9]*" inputmode="numeric">
+<input id="phone" required placeholder="رقم الهاتف" pattern="[0-9]*" inputmode="numeric">
+<input id="subscription" type="number" required placeholder="قيمة الاشتراك" pattern="[0-9]*" inputmode="numeric">
+<input id="subscriptionDate" type="date" required>
+
+<label>
+<input type="checkbox" id="speech" onchange="toggleSpeech()"> تخاطب
+</label>
+<input id="speechPrice" type="number" placeholder="سعر التخاطب" disabled pattern="[0-9]*" inputmode="numeric">
+
+<input id="docs" type="file" accept="image/*" multiple>
+
+<button onclick="saveChildData()">حفظ</button>
+<button onclick="showSection('home')">رجوع</button>
+</div>
+</section>
+
+<!-- بيانات الأطفال -->
+<section id="children">
+<div class="card">
+<h3>الأطفال</h3>
+<div id="childrenList" class="small-list"></div>
+<button onclick="showSection('home')">رجوع</button>
+</div>
+</section>
+
+<!-- أرشيف الأطفال -->
+<section id="archive">
+<div class="card">
+<h3>الأرشيف</h3>
+<div id="archiveList" class="small-list"></div>
+<button onclick="showSection('home')">رجوع</button>
+</div>
+</section>
+
+<!-- تفاصيل الطفل -->
+<section id="childDetails">
+<div class="card">
+<h3>تفاصيل الطفل</h3>
+<div id="detailsContent"></div>
+<button onclick="showSection('children')">رجوع</button>
+</div>
+</section>
+
+<!-- المصروفات -->
+<section id="expenses">
+<div class="card">
+<h3>رواتب المعلمات</h3>
+<input id="staffName" placeholder="اسم الميس">
+<input id="salary" type="number" pattern="[0-9]*" inputmode="numeric" placeholder="الراتب">
+<button onclick="addSalary()">إضافة / تعديل</button>
+<div id="salariesList" class="small-list"></div>
+
+<h3>مصروفات أخرى</h3>
+<input id="expenseName" placeholder="نوع المصروف">
+<input id="expenseAmount" type="number" pattern="[0-9]*" inputmode="numeric" placeholder="المبلغ">
+<button onclick="addExpense()">إضافة / تعديل</button>
+<div id="expensesList" class="small-list"></div>
+
+<button onclick="calculateFinance()">تحديث التقرير</button>
+<p id="financeReport"></p>
+<button onclick="showSection('home')">رجوع</button>
+</div>
+</section>
+
+<!-- الإشعارات -->
+<section id="notifications">
+<div class="card">
+<h3>الإشعارات</h3>
+<div id="notificationsList"></div>
+<button onclick="showSection('home')">رجوع</button>
+</div>
+</section>
+
+<!-- التقرير -->
+<section id="report">
+<div class="card">
+<h3>تقرير شامل</h3>
+<p id="reportContent"></p>
+<button onclick="generateReport()">تحديث التقرير</button>
+<button onclick="showSection('home')">رجوع</button>
+</div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

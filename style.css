@@ -1,0 +1,10 @@
+body { margin:0; font-family:Tahoma; background:#f2f4f8; }
+section { display:none; padding:20px; }
+section.active { display:block; }
+.card { background:white; padding:20px; border-radius:12px; max-width:500px; margin:auto; box-shadow:0 10px 25px rgba(0,0,0,.1); }
+input, button { width:100%; padding:8px; margin:4px 0; }
+button { background:#4facfe; color:white; border:none; border-radius:6px; cursor:pointer; font-size:14px; }
+.small-list div { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:5px; font-size:14px; }
+.small-list button { padding:3px 6px; font-size:12px; }
+img { width:100%; border-radius:8px; margin-top:5px; }
+
